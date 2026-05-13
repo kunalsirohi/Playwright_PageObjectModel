@@ -1,0 +1,29 @@
+export class LoginPage {
+
+    constructor(page) {
+
+        this.page = page;
+
+        this.username_textbox = this.page.getByRole('textbox', { name: 'Username' });
+
+        this.password_textbox = this.page.getByRole('textbox', { name: 'Password' });
+
+        this.login_button = this.page.getByRole('button', { name: 'Login' });
+    }
+
+    async gotoLoginPage() {
+
+        await this.page.goto('https://the-internet.herokuapp.com/login');
+
+    }
+
+    async login(username, password) {
+
+        await this.username_textbox.fill(username);
+
+        await this.password_textbox.fill(password);
+
+        await this.login_button.click();
+
+    }
+}
